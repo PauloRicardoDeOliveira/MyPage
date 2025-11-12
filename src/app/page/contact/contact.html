@@ -1,0 +1,55 @@
+<section class="contact-section">
+  <h2>Entre em Contato</h2>
+  
+  <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+    
+    <div class="form-group">
+      <label for="name">Nome:</label>
+      <input id="name" type="text" formControlName="name">
+      
+      @if (f['name'].invalid && (f['name'].dirty || f['name'].touched)) {
+        <div class="error-message">
+          @if (f['name'].errors?.['required']) {
+            <p>O nome é obrigatório.</p>
+          }
+          @if (f['name'].errors?.['minlength']) {
+            <p>O nome deve ter no mínimo 3 caracteres.</p>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email:</label>
+      <input id="email" type="email" formControlName="email">
+      
+      @if (f['email'].invalid && (f['email'].dirty || f['email'].touched)) {
+        <div class="error-message">
+          @if (f['email'].errors?.['required']) {
+            <p>O email é obrigatório.</p>
+          }
+          @if (f['email'].errors?.['email']) {
+            <p>Por favor, insira um email válido.</p>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="message">Mensagem:</label>
+      <textarea id="message" formControlName="message"></textarea>
+      
+      @if (f['message'].invalid && (f['message'].dirty || f['message'].touched)) {
+        <div class="error-message">
+          @if (f['message'].errors?.['required']) {
+            <p>A mensagem é obrigatória.</p>
+          }
+        </div>
+      }
+    </div>
+
+    <button type="submit" [disabled]="contactForm.invalid">
+      Enviar Mensagem
+    </button>
+  </form>
+</section>
